@@ -649,9 +649,10 @@ function codCheFun ( filPatStr : string, filTexStr : string ) : void {
 	 *
 	 * @summary
 	 * Checks one node of the syntax tree and then every node below it. A
-	 * string literal is checked for double quotes without an apostrophe; a
-	 * call or a new expression for a space before its parenthesis and for its
-	 * inner spacing; a function, method, or arrow function for the space
+	 * string literal is checked for double quotes without an apostrophe and
+	 * for single quotes around one; a call or a new expression for a space
+	 * before its parenthesis and for its inner spacing; a function, method,
+	 * or arrow function for the space
 	 * before its parameter list and that list's inner spacing; and an if,
 	 * loop, switch, or catch binding for the space before its condition and
 	 * the condition's inner spacing. Each break is recorded as a finding.
@@ -680,6 +681,10 @@ function codCheFun ( filPatStr : string, filTexStr : string ) : void {
 
 
 			if ( rawTexStr.startsWith( '"' ) && !curNodObj.text.includes( "'" ) ) addFinFun( filPatStr, posLinFun( curNodObj.getStart() ), 'quotes', `double-quoted string ${ rawTexStr.slice( 0, 40 ) }` ); // What: Double Quote Check. Why: Double quotes are allowed only around an apostrophe. How: This records a finding for a double-quoted string without one.
+
+
+
+			if ( rawTexStr.startsWith( "'" ) && curNodObj.text.includes( "'" ) ) addFinFun( filPatStr, posLinFun( curNodObj.getStart() ), 'quotes', `escaped apostrophe in ${ rawTexStr.slice( 0, 40 ) }` ); // What: Escaped Apostrophe Check. Why: A string whose text holds an apostrophe switches to double quotes rather than escaping it. How: This records a finding for a single-quoted string whose text holds one.
 
 
 		}
