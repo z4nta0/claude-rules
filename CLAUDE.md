@@ -2746,7 +2746,10 @@ lines apart, however related, is gone.
     `expect` imports, now "asserts on what each check reads"). The checkable
     list allowance above is for a comment about one element, where the whole
     list is in view, and a shape block still documents every field of its
-    shape.
+    shape. Decided 2026-11-22, in ease-my-life: a test file's summary is a
+    file summary too, so it names the kinds of flow the file tests with at
+    most one example, never a walk-through of every test, which goes stale
+    as tests are added.
   - **One example is enough** (decided 2026-10-23): when a comment needs an
     example to explain an idea ("such as ..."), it gives one, the single
     example that conveys the idea best, never a run of them. "Such as" marks
@@ -3300,14 +3303,18 @@ under the old rule keeps it only if it passes the test below.
     <terse description>`, no `@see`.
   - An async function that resolves with nothing (decided 2026-10-10):
     `@returns A promise that settles once <the work> is done, with no
-    value.`, and its `@example` ends `// => Promise<void>`. A wrapped
-    `@returns` continues under its own text.
+    value.`, and its `@example` ends `// => Promise<void>`.
   - An async function that resolves with a value (decided 2026-10-22):
     `@returns A promise that resolves with <the value>.`, so a reader sees
     it has to be awaited, while its `@example` shows the value the caller
     ends up with (`fakNetFun(page, 200) // => { couNum : 0 }`), since a bare
     `Promise<...>` would only restate the signature's type. See
     seal-and-shield's `tests/support/netlify.ts`.
+  - **A wrapped `@returns` continues under its own text** (decided
+    2026-11-22, in ease-my-life, moved here from the async bullet): whatever
+    its shape, a `@returns` too long for one line continues on a ` * ` line
+    indented to the column its text starts at, the same as a `@param`
+    continuation, never flush at ` * `.
 - A blank ` *` line.
 - **`@example`**: matches whichever return type applies.
   - A JSX-returning component: a ` ```tsx ``` ` fenced block whose one
