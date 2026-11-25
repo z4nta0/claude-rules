@@ -20,8 +20,19 @@ same answer.
   words around it, for the comments audit's dedicated pass under "Comment
   accuracy". It's a list for a reader rather than a check, so it always exits
   with 0.
+- `tokens.ts <project-root>` checks every comment that quotes a design token
+  against what the token resolves to, for the CSS values audit: it has the
+  project's own Chromium (Playwright) evaluate the global stylesheet's `:root`
+  tokens, then compares each `var()` read, rhythm, duration, and easing call,
+  and icon size step with its line's token value comment, and each `:root`
+  definition's What label. It prints `file:line - kind - found - expected`,
+  the kinds being missing, name, order, loose-about, sign, value, and
+  separator, then counts by kind and the lines it could not decide (clamp,
+  viewport or percentage units, mixed units, a component property's own note,
+  a calc too complex to parse). It needs the project's `playwright` and a
+  Chromium build, and starts no server.
 
-All three are TypeScript, run directly by Node 23.6 or newer, which strips their
+All four are TypeScript, run directly by Node 23.6 or newer, which strips their
 types: `node ~/projects/claude-rules/audit/run.ts <project-root>`. They follow
 every rule in `CLAUDE.md`, the same as project code, so they can be reviewed
 like any other code, and `check.ts` reports nothing when run on this folder.
