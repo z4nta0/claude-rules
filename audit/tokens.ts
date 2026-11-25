@@ -893,7 +893,7 @@ const entTokFun = async ( tokStr : string, indNum : number, lenBoo = false ) : P
 
 
 
-	if ( defObj.kinStr === 'color' || defObj.kinStr === 'easing' || defObj.kinStr === 'font' ) return { indNum, namStr : defObj.namStr, sigStr : '=', tokStr, valStr : defObj.expStr.includes( ' from ' ) ? null : namResFun( defObj.expStr ).replace( /\s+/g, ' ' ).trim() }; // What: Authored Return. Why: A color, curve, or font stack is quoted as written, with a font stack that falls back to another spelled out, and a color derived from another has no value to check. How: This returns the authored text with any var() read replaced by its definition, or null for a derived color.
+	if ( defObj.kinStr === 'color' || defObj.kinStr === 'easing' || defObj.kinStr === 'font' ) return { indNum, namStr : defObj.namStr, sigStr : '=', tokStr, valStr : defObj.expStr.includes( ' from ' ) ? null : defObj.kinStr === 'font' && /var\(\s*--fon-fam-/.test( defObj.expStr ) ? `${ defObj.expStr.split( ',' )[ 0 ].trim() }, then the main font` : namResFun( defObj.expStr ).replace( /\s+/g, ' ' ).trim() }; // What: Authored Return. Why: A color, curve, or font stack is quoted as written, with a font stack that falls back to the main font quoted as its first face then "then the main font", and a color derived from another has no value to check. How: This returns the authored text with any other var() read replaced by its definition, or null for a derived color.
 
 
 
