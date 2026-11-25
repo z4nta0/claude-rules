@@ -4308,6 +4308,11 @@ still passes.
     leave the label as the bare name. A not-yet-renamed component
     property is expanded as it's named and given its value, or "set by its
     parent" when a parent sets it.
+  - **A font stack that falls back to another token** (decided
+    2026-11-25, in ease-my-life) is quoted by its first face, then the token
+    it falls back to by role: `/* Font Family Brand 1 = 'Shantell Sans',
+    then the main font */`. The token it falls back to spells itself out
+    where it's defined.
   - The comments in one rule align their columns like any run of lines,
     under the 100-character exception.
   - **They're kept current**: whenever a token's value changes, or a
@@ -5020,6 +5025,11 @@ are renamed to this as their files come up in the design-system pass.
   it can be. A value that fails any of these stays literal, e.g. the
   exhale's `1.012` swell, which has to stay small enough that swelling
   cards never crowd each other.
+  Decided 2026-11-25, in ease-my-life: a scale or factor whose only step
+  within 10% is the identity (`--cdn-pow-000`, exactly 1) stays literal too,
+  since reading it would undo the effect (a press scale of 0.97, a swell
+  peak of 1.05), and its note says so ("a literal, since the only step
+  within 10% is 1, which would undo the press").
 - **Breakpoints are a short list of round numbers** (decided 2026-10-01).
   A custom property can't be read inside an `@media` or `@container`
   condition, so breakpoints are literal. They don't come from the rhythm:
