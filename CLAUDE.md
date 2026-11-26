@@ -4937,6 +4937,11 @@ are renamed to this as their files come up in the design-system pass.
   `clamp( var( --bor-wid-bas ), calc( var( --cdn-pow-002-rec ) * 1cqmin ),
   var( --bor-wid-xla ) )`. See tech-geek-cards' Turkeys Away bulletin edge,
   `.newTexPar`.
+  Decided 2026-11-25, in ease-my-life: an underline's 1px thickness
+  (`text-decoration-thickness`) stays a literal `1px`, since WebKit doesn't
+  snap it to whole pixels the way it snaps a border, and draws
+  `--bor-wid-bas` (about 1.160px) as two dark rows while Chromium and
+  Firefox draw one. Its line carries a note saying so.
 - **Border radii use a five-step scale** (decided 2026-10-01):
   `--rad-bor-xsm` (`m05`, about 3.57px), `--rad-bor-sma` (`m02`, about
   8.30px), `--rad-bor-med` (`m01`, 11px), `--rad-bor-lar` (`bas`, about
