@@ -849,6 +849,93 @@ const namResFun = ( expStr : string ) : string => expStr.replace( /var\(\s*(--[\
 
 
 
+// #region colDynFun
+
+/**
+ * colDynFun = Color Dynamic Function
+ *
+ * @summary
+ * Writes a color whose function reads a token or a calc in any numeric slot
+ * (an alpha of a reciprocal power, say) the way "Fixed wording for derived
+ * values" asks: each such slot resolved through the page and rounded to 3
+ * decimals, the alpha moved out of the function as "@ <alpha> opacity". The
+ * sign is "=" when no slot was rounded and "~=" when any was. A color with
+ * only literal slots, or a function this doesn't read, gives null and is
+ * quoted as authored.
+ *
+ * @author z4nta0 <https://github.com/z4nta0>
+ *
+ * @param expStr - Expression String: The color's authored expression.
+ *
+ * @returns A promise that resolves with the sign and value text, or null
+ *          when the color has nothing to resolve or a slot doesn't resolve.
+ *
+ * @example
+ * ```ts
+ * await colDynFun('oklch( 0 0 0 / var( --cdn-pow-011-rec ) )')
+ * // => { sigStr : '~=', valStr : 'oklch( 0 0 0 ) @ 0.045 opacity' }
+ * ```
+ *
+*/
+
+const colDynFun = async ( expStr : string ) : Promise< { sigStr : string, valStr : string } | null > => { // What: Color Dynamic Function. Why: A color slot that reads a token has no number until the browser resolves it. How: This resolves each dynamic slot, rounds it, and writes the color with its alpha as an opacity.
+
+
+	const matArr = expStr.trim().match( /^(oklch|oklab|lch|lab|rgb|hsl)\(\s*(.*?)\s*\)$/s ); // What: Match Array. Why: Only a color function with a plain slot list is read. How: This splits the function name from its inside.
+
+	if ( !matArr || !/var\(|calc\(/.test( matArr[ 2 ] ) ) return null; // What: Dynamic Guard. Why: A color of literal slots is quoted as authored. How: This returns null for another form or a color with nothing to resolve.
+
+
+
+	const parArr = splTopFun( matArr[ 2 ], '/' ); // What: Part Array. Why: The alpha follows a slash after the color slots. How: This splits the inside at its top-level slash.
+
+	const sloArr = splTopFun( parArr[ 0 ], ' ' ); // What: Slot Array. Why: Each color slot is read on its own. How: This splits the color part at its top-level spaces.
+
+	let rouBoo = false; // What: Rounded Boolean. Why: A rounded slot turns the sign to "~=". How: This turns true when any slot's rounding moved its value.
+
+
+
+	const resFun = async ( slotStr : string ) : Promise< string | null > => { // What: Resolve Function. Why: A slot is a literal or something the browser resolves. How: This returns a literal as written and a dynamic slot as its rounded number.
+
+
+		if ( !/var\(|calc\(/.test( slotStr ) ) return slotStr; // What: Literal Guard. Why: A literal slot needs no resolving. How: This returns it as written.
+
+
+
+		const valNum = await evaNumFun( twiExpFun( slotStr ) ); // What: Value Number. Why: The browser resolves the slot. How: This evaluates the slot's twin.
+
+		if ( valNum === null ) return null; // What: Unresolved Guard. Why: A slot that doesn't resolve has no value. How: This returns null.
+
+		const fixStr = valNum.toFixed( 3 ); // What: Fixed String. Why: Comments quote 3 decimals. How: This rounds the value.
+
+		if ( Math.abs( valNum - Number( fixStr ) ) > EXA_TOL_NUM * Math.max( 1, Math.abs( valNum ) ) ) rouBoo = true; // What: Rounded Flag. Why: A value that rounding moved takes "~=". How: This turns the flag on past the tolerance.
+
+
+
+		return String( Number( fixStr ) ); // What: Slot Return. Why: The caller writes the number plainly. How: This returns the rounded number without trailing zeros.
+
+
+	};
+
+
+
+	const resArr = await Promise.all( sloArr.map( resFun ) ); // What: Resolved Array. Why: Every color slot is written together. How: This resolves each slot.
+
+	const alpStr = parArr.length > 1 ? await resFun( parArr[ 1 ] ) : ''; // What: Alpha String. Why: The alpha is written as an opacity after the color. How: This resolves the alpha slot when there is one.
+
+	if ( resArr.includes( null ) || alpStr === null ) return null; // What: Resolution Guard. Why: A slot that didn't resolve can't be quoted. How: This returns null.
+
+
+
+	return { sigStr : rouBoo ? '~=' : '=', valStr : `${ matArr[ 1 ] }( ${ resArr.join( ' ' ) } )${ alpStr ? ` @ ${ alpStr } opacity` : '' }` }; // What: Color Return. Why: The caller needs the sign and the value text. How: This returns the function with its resolved slots and the opacity.
+
+
+};
+
+// #endregion colDynFun
+
+
+
 // #region entTokFun
 
 /**
@@ -890,6 +977,12 @@ const entTokFun = async ( tokStr : string, indNum : number, lenBoo = false ) : P
 	if ( !defObj || !defObj.namStr ) return 'token with no label name'; // What: Definition Guard. Why: A token with no definition or label name has nothing to quote. How: This gives the reason.
 
 	if ( defObj.kinStr === 'empty' ) return 'empty token'; // What: Empty Guard. Why: A placeholder holds no value. How: This gives the reason.
+
+
+
+	const dynObj = defObj.kinStr === 'color' && !defObj.expStr.includes( ' from ' ) ? await colDynFun( defObj.expStr ) : null; // What: Dynamic Color Object. Why: A color whose slots read tokens is quoted as resolved numbers. How: This resolves the color's slots, or gives null for any other token.
+
+	if ( dynObj ) return { indNum, namStr : defObj.namStr, sigStr : dynObj.sigStr, tokStr, valStr : dynObj.valStr }; // What: Dynamic Color Return. Why: The resolved color carries its own sign. How: This returns the entry with that sign and value.
 
 
 
