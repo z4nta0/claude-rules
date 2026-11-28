@@ -1001,6 +1001,38 @@ never lost along the way.
 - **Existing projects** with forms are brought in line the next time they're
   worked on.
 
+## Forms: Placeholder Text
+Decided 2026-11-28, in pomme-deterre-eats, whose Contact form showed a hint
+in its message box alone and left its name, email, and place boxes bare.
+Every field a person types into shows placeholder text, so an empty form
+already shows what each box expects.
+- **Applies to** every text field in every project: text, email, phone,
+  address, number, and search inputs, and text areas. A select opens on its
+  own first option ("Choose one") instead, and a checkbox, a radio button, a
+  hidden field, and a spam honeypot take none.
+- **The text** is an example of what goes in the box ("John",
+  "you@example.com") or a short hint ("Name, town, or food"), whichever
+  says more for that field. An example uses reserved values, an
+  `example.com` address or a 555-01xx phone number, never a real person's
+  or business's details, and the text follows the Copy rules.
+- **It never stands in for the label**: every field keeps its visible
+  label, since a placeholder disappears as soon as someone types (WCAG
+  2.2's 3.3.2 Labels or Instructions). Anything a person must know to fill
+  the field in correctly, such as a required format, goes in the label or
+  beside it, not only in the placeholder.
+- **It reads clearly**: the placeholder is set quieter than typed words but
+  still at 4.5:1 or better on the field's background, in the muted text
+  color.
+- **It fits the box**: the placeholder shows whole at every width the page
+  supports, shortened or shrunk where a narrow screen would cut it off
+  (pomme-deterre-eats' hero search, whose hint shrinks with the screen
+  below about 400px wide).
+- **Verified** by the accessibility suite's scripted checks in all three
+  engines: every shown text field has a label and placeholder text that
+  isn't empty.
+- **Existing projects** get it the next time they're worked on. See
+  pomme-deterre-eats' `pages/contact/contact.tsx`.
+
 ## Pop-Ups: Close When Focus Moves On
 Decided 2026-11-15, in tech-geek-support's audit, after its Tab walk found a
 pinned help tip's bubble covering the email field that Tab moved to next. A
