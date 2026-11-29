@@ -4985,7 +4985,13 @@ are renamed to this as their files come up in the design-system pass.
   (`text-decoration-thickness`) stays a literal `1px`, since WebKit doesn't
   snap it to whole pixels the way it snaps a border, and draws
   `--bor-wid-bas` (about 1.160px) as two dark rows while Chromium and
-  Firefox draw one. Its line carries a note saying so.
+  Firefox draw one. Its line carries a note saying so. Measured 2026-11-28 at 1x, 2x, and
+  3x screens: the same holds for every decoration thickness, so each is a
+  literal whole pixel count with that note, never a border width token
+  (`--bor-wid-lar`, about 2.035px, drew three rows in WebKit against two
+  elsewhere, and `--bor-wid-sma`, about 0.499px, drew thinner there on
+  dense screens). See ease-my-life's tab header underlines and done
+  strike-throughs.
 - **Border radii use a five-step scale** (decided 2026-10-01):
   `--rad-bor-xsm` (`m05`, about 3.57px), `--rad-bor-sma` (`m02`, about
   8.30px), `--rad-bor-med` (`m01`, 11px), `--rad-bor-lar` (`bas`, about
