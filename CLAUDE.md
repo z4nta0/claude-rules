@@ -866,6 +866,18 @@ in the way.
     decelerating curve both ways, the same as every button's lift, while a
     shadow that fades in with it is an indicator, arriving on decelerate and
     leaving on accelerate (seal-and-shield's service cards).
+    - **Panels and content arrive and leave too** (decided 2026-11-28, in
+      ease-my-life's audit): the rule isn't only for small indicators. A
+      panel or content that opens and closes with a state (a side drawer's
+      slide, a collapse's content, a hint that unfolds, one title
+      cross-fading to another) takes the decelerating transition on its
+      shown state's rule and the accelerating one on its hidden state's
+      rule, the same as a dot or an underline, with every reduced-motion
+      variant naming both selectors. A change of color alone still keeps
+      the standard curve both ways, and so does a ring or border that only
+      thickens with a chosen state's color change (ease-my-life's chosen
+      conditional pill). See ease-my-life's `app.module.css` drawer and
+      `ui/collapse.module.css`.
     - **Content stepped in place only arrives** (decided 2026-11-07, in
       come-hang): where a control swaps one item for the next of its kind in
       the same spot (a photo viewer stepping to the next photo), only the
@@ -6126,6 +6138,18 @@ const sooSubStr = isaDowBoo // What: ...
 	? `stays triggered ...` // What: ...
 	: `... until it can trigger`; // What: ...
 ```
+- **A JSX ternary whose branches are multi-line elements takes the
+  parenthesized wrapper** (decided 2026-11-28, in ease-my-life's audit):
+  inside JSX, a ternary with a branch that is an element spanning several
+  lines is written `{ cond ? (`, the element, `) : (`, the element, `) }`,
+  each pair of parentheses taking the JSX wrapper's 2 blank lines of
+  padding, with the condition's comment on the opening line and the else
+  branch's on the `) : (` line, so every multi-line JSX branch reads the
+  same way. It's never left as a bare `? <element ...>` over several
+  lines, which fits neither this section nor the wrapper rule under "###
+  JSX". A JSX ternary whose branches each fit on one line stays the plain
+  form above, with no blank lines and its branch comments aligned. See
+  ease-my-life's `tabs/pickers/picker-form.tsx`.
 
 ### try/catch statements
 Treated the same as an `if`/`else` chain in every respect: `catch` (and
@@ -6243,6 +6267,42 @@ do {
 
 while ( condition );
 ```
+
+### switch statements
+Decided 2026-11-28, in ease-my-life's audit. A `switch` is spaced like an
+`if`/`else if`/`else` chain, since its cases are the branches of one
+decision.
+- **The block** takes the usual 2 blank lines after its opening `{` and 2
+  before its closing `}`, and its opening line carries the switch's
+  comment.
+- **Cases sit 1 blank line apart**, `default` included, whether a case is
+  one line (`case 'weekly': return ...;`) or a block of several, the same
+  gap the branches of one chain get.
+- **Cases that fall through to one shared body stay tight**, 0 blank lines
+  between their labels, since together they're one branch (`case
+  'monthly':` directly above `case 'yearly': return ...;`). Each label
+  keeps its own comment.
+- **After the switch**, the next line gets 3 blank lines, the same as
+  after any finished `if` construct or loop, unless the enclosing block's
+  own closing padding applies.
+- See ease-my-life's `core/cadence.ts` `tipMesFun` and `core/tasks.ts`
+  `isaDueFun`.
+
+### Classes
+Decided 2026-11-28, in ease-my-life's audit. A class body is spaced by
+what each member is.
+- **The body** takes 2 blank lines after its opening `{` and 2 before its
+  closing `}`, like any block, and its opening line carries the class's
+  comment.
+- **Fields space like declarations**: fields that belong together form a
+  tight run with their `=` signs and comments aligned, and the run splits
+  1 blank line apart the way a declaration run does (a `static` field
+  from an instance one, as `const` splits from `let`, an annotated field
+  from a plain one, a multi-line value).
+- **Methods space like functions**: the constructor and every method sit
+  3 blank lines from each other and from the fields, and each body takes
+  the usual function padding.
+- See ease-my-life's `tests/interaction/notify.spec.ts` `FakNotCla`.
 
 ### Return and continue statements
 - **This section's own blank-line counts (3 before a standalone
