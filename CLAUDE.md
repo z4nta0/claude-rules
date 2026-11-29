@@ -6288,6 +6288,16 @@ decision.
   between their labels, since together they're one branch (`case
   'monthly':` directly above `case 'yearly': return ...;`). Each label
   keeps its own comment.
+- **Exception, a table of one-line cases** (decided 2026-11-28): when
+  every case of a switch, `default` included, is one line of the same
+  shape (`case 'weekly'  : return couValNum === 1 ? 'week'  : 'weeks';`),
+  the cases may stack with no blank lines between them, read as a table:
+  the labels are padded so every `:` lines up, matching parts of each line
+  line up by position, and the comments align like any run of lines. It's
+  the switch's counterpart of a run of one-line functions or a table of
+  one-declaration CSS rules. A switch with any multi-line case, or with
+  labels that fall through to a shared body, keeps the 1 blank line
+  between cases. See ease-my-life's `core/cadence.ts` `uniWorFun`.
 - **After the switch**, the next line gets 3 blank lines, the same as
   after any finished `if` construct or loop, unless the enclosing block's
   own closing padding applies.
