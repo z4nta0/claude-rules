@@ -628,9 +628,10 @@ function codCheFun ( filPatStr : string, filTexStr : string ) : void {
 		const befCloBoo = befChaStr === ')';                                                                           // What: Before Close Boolean. Why: A closing parenthesis may sit tight against another one. How: This checks for a closing parenthesis right before. // Stacked closing brackets stay tight, per the JSX stacked-bracket exception.
 		const befNewBoo = /\n\t*$/.test( filTexStr.slice( filTexStr.lastIndexOf( '\n', cloPosNum - 1 ), cloPosNum ) ); // What: Before Newline Boolean. Why: A wrapped list closes on its own line. How: This checks that only a newline and tabs sit before the close on its line.
 		const befSpaBoo = befChaStr === ' ';                                                                           // What: Before Space Boolean. Why: A one-line list closes with a space. How: This checks for a space before the close.
+		const befStaBoo = befChaStr === '}' && filTexStr[ cloPosNum + 1 ] === '}';                                     // What: Before Stacked Boolean. Why: A block body's brace may sit tight against the close when a JSX expression's closing brace follows, since stacked closing brackets stay tight. How: This checks for a brace on both sides of the close.
 		const befTigBoo = tigObjBoo && befChaStr === '}';                                                              // What: Before Tight Boolean. Why: A multi-line object argument's brace may sit tight. How: This checks for that brace right before the close.
 
-		const befOkaBoo = befSpaBoo || befCloBoo || befNewBoo || befTigBoo; // What: Before Okay Boolean. Why: Any one of these spaces the close correctly. How: This combines them.
+		const befOkaBoo = befSpaBoo || befCloBoo || befNewBoo || befStaBoo || befTigBoo; // What: Before Okay Boolean. Why: Any one of these spaces the close correctly. How: This combines them.
 
 
 		if ( !befOkaBoo ) addFinFun( filPatStr, posLinFun( cloPosNum ), 'parens', `${ cheLabStr }: no space before )` ); // What: Closing Space Check. Why: A non-empty list gets a space before its closing parenthesis. How: This records a finding when none of the allowed characters precedes it.

@@ -6436,6 +6436,12 @@ what each member is.
     don't force a space between each one just because they're stacked:
     `{ TAB_OBJ_ARR.map( ( tabConObj ) => (\n\t...\n))}`, not
     `( ... ) )}`.
+    Decided 2026-11-28, in ease-my-life's audit, where the closer was
+    written three ways: this holds for the closing line of a multi-line
+    child expression, whatever the brackets are, so a `.map` whose arrow
+    returns an element closes `))}` and one whose arrow has a block body
+    closes `})}`. A one-line expression (`{ fooFun( barFun( valNum ) ) }`)
+    and an attribute's value keep their ordinary spacing.
 - Treat a JSX element that has actual children spanning multiple lines the
   same as a function/array/object: 2 blank lines directly after its opening
   tag and 2 directly before its closing tag. This includes a
