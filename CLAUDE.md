@@ -5683,6 +5683,11 @@ parses. See ease-my-life's `firestore.rules`.
     is, from the base rule above; when 2+ properties both qualify as
     "long," they're alphabetized against each other too, not left in
     whatever order they happened to fall in before the split).
+    Decided 2026-11-29, in ease-my-life: two or more long one-line
+    outliers behind the short group are a tight run of their own, so their
+    keys are padded and their colons align, the same as any tight run, and
+    their comments share a column under the 100-character rule
+    (ease-my-life's feature tour steps in `onboarding/app-features.tsx`).
 - Every multi-line object's properties get their `:` column-aligned:
   pad each property name (left-justify) to the width of the longest name
   in that specific object, same computation used for `style` objects and
@@ -6511,6 +6516,10 @@ what each member is.
       a button's label), is part of that text. An element whose only content
       is text and such inline elements holds no elements, so a `<p>` with a
       `<strong>` in it counts the same as a plain `<p>`.
+      Decided 2026-11-29, in ease-my-life: an element or component written
+      across several lines stands on its own even when words follow its
+      closing `/>` on that line (a multi-line `<IcoSvgCom ... />` with its
+      label after it), so its parent keeps the 2 blank lines of padding.
   - **Every custom component** (`<ColDisCom>`, `<CarSurCom>`, ...) gets 3
     blank lines before and after it, self-closing or not, since what it
     renders can't be seen from the call site and frequently holds many
@@ -6921,6 +6930,12 @@ reference example:
   repeated-operation run, and give that run its own correct spacing
   (0-blank internally, then the normal tiering rules for whatever
   precedes/follows the run as a whole).
+  - **A multi-line call in the run sits 1 apart** (decided 2026-11-29, in
+    ease-my-life): a call written across several lines (an argument object
+    spread over lines, with no function body) breaks out of a tight
+    same-method run, 1 blank line on each side, the way a timeline step
+    written across lines does (ease-my-life's `sorOptArr.push` pair in
+    `tabs/data/tab-data.tsx`).
   - **Test steps are calls** (decided 2026-10-18, revised 2026-10-22): a
     test's actions (a click, a fill, a page open) and its assertions
     (`expect( ... )`, awaited or not, and a helper that only asserts) are all
@@ -6964,6 +6979,10 @@ reference example:
     to change (a counter updated against the old position, then the position
     stored, in `tests/accessibility/scripted.spec.ts`), stay related
     assignments 1 apart.
+    Decided 2026-11-29, in ease-my-life: assignments that reset one working
+    set of variables stay one run even when one clears its variable rather
+    than adopting a value (three `= resValObj.*` lines and `nexRevObj =
+    null;` in ease-my-life's `togDonFun`).
 
 ### Long boolean expressions
 A "long boolean expression" is an `&&`/`||` chain where MORE THAN 2 of
