@@ -7015,7 +7015,14 @@ identifiers) and also stays inline as one line, for the same reason.
   declaration. The operand group also sits 1 blank line below any
   declarations it reads (decided 2026-10-10), so it stays its own visible
   block rather than joining their run. Decided 2026-10-17: the operands
-  are alphabetized, since none of them reads another.
+  are alphabetized, since none of them reads another. Decided 2026-11-29,
+  in ease-my-life: where some operands read others, the ones that read
+  nothing in the group form the first tight group, alphabetized, and the
+  ones that read them form a second, alphabetized, 1 blank line below, each
+  group aligned on its own, then the usual 1 blank line and the combiner.
+  This holds inside an operand group only; an ordinary declaration that
+  reads the one above it still sits tight (ease-my-life's `canBigBoo` in
+  `ui/bg-flourish.tsx`).
 - Exactly 2 or fewer real-expression operands stay inline as-is,
   regardless of how many additional bare-identifier operands are also
   in the same chain (e.g. `canBigBoo && Math.random() < BIG_CHA_NUM` has
