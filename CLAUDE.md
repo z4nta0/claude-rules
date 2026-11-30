@@ -6519,7 +6519,10 @@ what each member is.
       Decided 2026-11-29, in ease-my-life: an element or component written
       across several lines stands on its own even when words follow its
       closing `/>` on that line (a multi-line `<IcoSvgCom ... />` with its
-      label after it), so its parent keeps the 2 blank lines of padding.
+      label after it), so its parent keeps the 2 blank lines of padding,
+      and the sibling counts follow: the parent holds a component, so it
+      takes 3 blank lines among its own siblings, and so does its parent in
+      turn (ease-my-life's New Group chip in `tabs/pickers/picker-form.tsx`).
   - **Every custom component** (`<ColDisCom>`, `<CarSurCom>`, ...) gets 3
     blank lines before and after it, self-closing or not, since what it
     renders can't be seen from the call site and frequently holds many
