@@ -6412,7 +6412,10 @@ what each member is.
   guard pair's own guard half" rule as a fused early-return guard.
   `continue` never takes a value, so the multi-line/parenthesized-return
   bullet has no equivalent case for it. A `break` follows the same
-  treatment as `continue` (decided 2026-10-10).
+  treatment as `continue` (decided 2026-10-10). So does a standalone
+  `throw` (decided 2026-11-29, in ease-my-life), which hands control out
+  the way a `return` does: 3 blank lines before it, and the enclosing
+  block's 2 after it (ease-my-life's `idbBooFun` in `state/storage.ts`).
 - **A single-line exit guard always gets 3 blank lines AFTER it too.**
   `if (cond) return;`, `if (cond) return <value>;` (a guard that returns
   an actual value, e.g. a fallback/placeholder, rather than a bare
@@ -6742,7 +6745,11 @@ reference example:
   piece of behavior, or, decided 2026-10-10, values gathered for the same
   step, such as a test reading several parts of a page before checking
   them; plain declarations with no such link are unrelated and sit 3 blank
-  lines apart). This is a correction to (and takes priority over)
+  lines apart). Decided 2026-11-29, in ease-my-life: a declaration that
+  reads from several groups above it, not only the run it follows (a list
+  gathering constants from every group), sits 1 blank line below the last
+  of them, connected but set apart, rather than joining that run
+  (ease-my-life's `LIV_KEY_ARR` in `state/storage.ts`). This is a correction to (and takes priority over)
   "### General relatedness tiering" below, whose own "Related" tier does
   NOT cover plain declarations at all anymore.
   - **A test file's or script's top-level settings group tightly**
