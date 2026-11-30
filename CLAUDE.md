@@ -1273,6 +1273,13 @@ part of a pre- or post-commit check.
     audit that stopped at the 10-pass limit runs again from pass 1, so the
     items it was still finding get a second look against the finished
     code.
+  - **A 2-or-3 gap is reported only on a direct relation** (decided
+    2026-11-29, in ease-my-life, whose spacing readers disagreed pass after
+    pass over whether two statements were related): a reader reports a gap
+    between two different types of code as wrong (2 blank lines where 3
+    belong, or the reverse) only where one statement directly reads or sets
+    what the other holds, or plainly doesn't. A gap that turns on whether
+    the two "solve one problem" stays as written.
 - **The audits, in this order**, each covering one rule family, so a later
   audit doesn't undo an earlier one (moving and renaming come before comments,
   and spacing comes last):
@@ -2596,7 +2603,11 @@ lines apart, however related, is gone.
     characters of each other still aligns among itself, and each outlier's
     own comment just sits one space after its own code instead. When two
     candidate groups are the same size, the one with the longer lines
-    aligns. E.g. `tab-picker.tsx`'s own draft `draActObj`: its short
+    aligns. Decided 2026-11-29, in ease-my-life: each line is measured as
+    it's written in its group, its key padded to the group's `:` column,
+    not as it would read alone as an outlier (ease-my-life's `madConFun`
+    return in `state/store.ts`, whose `value` sits 105 columns from the
+    shortest line padded and 97 unpadded, so it goes last). E.g. `tab-picker.tsx`'s own draft `draActObj`: its short
     `delIteFun` line sits unaligned, while the four longer method lines
     below it still align with each other. This is most
     commonly found among a tightly-grouped run of one-line function
@@ -6126,7 +6137,11 @@ A multi-line ternary expression that isn't a JSX wrapper (the
 statement. The condition stays on the opening line with its own
 comment; each branch sits on its own line one tab deeper, starting with
 `?` or `:`, with its own trailing comment. A nested ternary chain
-follows the same shape, every `?`/`:` on its own line. The `?`/`:`
+follows the same shape, every `?`/`:` on its own line, all at the one
+depth (decided 2026-11-29, in ease-my-life): a ternary nested in a `:`
+branch keeps its own `?` and `:` lines level with the outer ones, never a
+tab deeper, so the chain reads like the `if`/`else if` chain it stands in
+for (ease-my-life's `adoLogArr` in `state/storage.ts`). The `?`/`:`
 branch lines are a tightly-grouped run, so their comments are
 column-aligned with each other (the opening line keeps its own single
 space), with the same exception as any other run: skip the alignment
@@ -6155,7 +6170,10 @@ const sooSubStr = isaDowBoo // What: ...
   lines, which fits neither this section nor the wrapper rule under "###
   JSX". A JSX ternary whose branches each fit on one line stays the plain
   form above, with no blank lines and its branch comments aligned. See
-  ease-my-life's `tabs/pickers/picker-form.tsx`.
+  ease-my-life's `tabs/pickers/picker-form.tsx`. Decided 2026-11-29: a
+  JSX ternary already written in the parenthesized wrapper is valid
+  whatever its branches hold, one-line elements included, so both forms
+  stand for one-line branches and neither is converted to the other.
 
 ### try/catch statements
 Treated the same as an `if`/`else` chain in every respect: `catch` (and
@@ -6700,6 +6718,13 @@ reference example:
   single line. The shapes inside an entry need no comments of their own and
   no multi-line attributes, since the entry's own comment covers the whole
   icon.
+- **Exception, the shapes of an inline illustration** (decided 2026-11-29,
+  in ease-my-life): the shapes of one illustration drawn inline in a design
+  card's markup (`g`, `rect`, `ellipse`, `path`, and the like) may each keep
+  their attributes on one line, the way an icon table's entries do, since a
+  drawing reads as a list of shapes. Their attributes still follow the tiers
+  and alphabetical order, and each shape keeps its comment. See
+  ease-my-life's `design/sync-image/card.html`.
 
 ### Variable declarations
 - Every variable gets its own `const`/`let` on its own row: a single
@@ -7034,7 +7059,11 @@ value) are one type, arrow functions (`const subForFun = ( ... ) => { ... }`)
 another, `function` functions (bare, or stored as `const fooFun = function (
 ... ) { ... }`) another, calls (a statement that's a call, awaited or not)
 another, assignments (to a variable or a property) another, and blocks (an
-`if`/`else` chain, a loop, a `try`/`catch`) another. Decided 2026-10-21: a
+`if`/`else` chain, a loop, a `try`/`catch`) another. Decided 2026-11-29, in
+ease-my-life: a `delete` statement is an assignment, since it changes a
+property, so it sits 1 from a related assignment, tight in a run of deletes
+on one object, and 2 from a related call (ease-my-life's `state/migrate.ts`
+one-shot strip block). Decided 2026-10-21: a
 function stored in a variable is its own type, never a declaration, so a value
 and the arrow function that reads it are two types. Decided 2026-10-29: a
 TypeScript type spaces like a declaration, so one built on the type above
