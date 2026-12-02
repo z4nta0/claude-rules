@@ -1668,6 +1668,9 @@ touched, not swept all at once.
   never straight `'` or `"`, typed as the plain characters rather than
   entities, per "Character entities only where needed". The quotes that
   delimit a string in code, and comments and test titles, stay straight.
+  Decided 2026-12-01, in ease-my-life: the same holds for an ellipsis, which
+  on-screen copy writes as the single "…" character, never three typed dots
+  ("One Last Thing…").
 - **On-screen help names a button in curly quotes** (decided 2026-12-01, in
   ease-my-life): where help, tour, or message copy names a button by its
   words inside a sentence, those words sit in curly quotes as the button
