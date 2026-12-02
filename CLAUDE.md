@@ -6464,7 +6464,10 @@ what each member is.
 - **Character entities only where needed** (decided 2026-10-18): JSX text
   uses the plain character (`'`, `“`, `…`) rather than an HTML entity
   (`&apos;`, `&ldquo;`), and keeps an entity only where the plain character
-  would break the markup or fail lint.
+  would break the markup or fail lint. Decided 2026-12-01, in ease-my-life:
+  a no-break space stays `&nbsp;`, since the plain character can't be seen
+  in source, and an edit could turn it into an ordinary space unnoticed
+  (ease-my-life's Stats summaries, `5&nbsp;triggered`).
 - No space after `<`/`</` or before `>`/`/>` on any element, including a
   one-line element with exactly one attribute: `<span>`, `</span>`,
   `<span className='brand-name'>`, `<img src='x' />` all stay tight. (An
