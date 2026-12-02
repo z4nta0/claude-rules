@@ -1680,12 +1680,6 @@ touched, not swept all at once.
   (Dynamic Weighted, Ease Up, and Ease Down), in on-screen copy, legal text,
   comments, and docs alike, so every list reads the same way and none can be
   misread as pairing its last two items.
-- **A comma joins two full clauses** (decided 2026-12-01, in ease-my-life):
-  where "and", "but", or "or" joins two clauses that each have their own
-  subject and verb, a comma goes before it (your streak will increase, and
-  the celebration will play). Two verbs sharing one subject (edit and delete
-  it), an imperative followed by its result (Send a note and it’ll come
-  through), and a compound subject take none.
 
 ## Code formatting rules
 
