@@ -1657,6 +1657,24 @@ touched, not swept all at once.
   the same focused`, `the page scrolls sideways by 12px`). They still follow
   every other copy rule: no em dashes, initialisms in capitals, and thousands
   separators. See seal-and-shield's `tests/interaction/feedback.spec.ts`.
+- **No capitals for emphasis in comments** (decided 2026-12-01, in
+  ease-my-life): a comment never stresses a word by writing it in capitals
+  ("is NOT bound", "AVERAGE weight"), since capitals read as shouting or as
+  an identifier; the word is lowercased and the sentence carries the stress.
+  An initialism or a name written in capitals keeps them.
+- **On-screen copy uses curly quotes and apostrophes** (decided 2026-12-01,
+  in ease-my-life): text a person reads on the page (labels, help, tours,
+  messages, legal text) uses ’ for an apostrophe and “ ” around a quotation,
+  never straight `'` or `"`, typed as the plain characters rather than
+  entities, per "Character entities only where needed". The quotes that
+  delimit a string in code, and comments and test titles, stay straight.
+- **On-screen help names a button in curly quotes** (decided 2026-12-01, in
+  ease-my-life): where help, tour, or message copy names a button by its
+  words inside a sentence, those words sit in curly quotes as the button
+  shows them (Click “Save” to create this picker), the on-screen side of
+  "Quoted on-screen text takes quotation marks". A bold lead-in label that
+  opens a tip (**Add:** This button saves ...) already marks the name, so it
+  takes no quotes.
 
 ## Code formatting rules
 
@@ -7183,7 +7201,12 @@ tiers decide every other gap. Three tiers:
   one procedure. See seal-and-shield's `utils/rhythm.ts`, whose probe removal
   sits 2 below the height it measured, and `tests/interaction/
   behavior.spec.ts`, whose submit click sits 2 below the post counter that
-  counts what the click sends.
+  counts what the click sends. Decided 2026-12-01, in ease-my-life: only
+  the tight run directly above a statement counts, so a run whose own lines
+  sit 0 apart is unsplit even when another group sits 1 line above it (a
+  `useState` pair above a tight run of plain declarations), and the ordinary
+  test decides (ease-my-life's `PicBloCom` in `tabs/today/day-log.tsx`, whose
+  `if` block sits 2 below the run it reads).
 - **Unrelated (3 blank lines)**: everything else: no real shared data and no
   real shared purpose, including cases that only *look* structurally parallel.
   Two independent "declare + guard clause" pairs that happen to share the same
