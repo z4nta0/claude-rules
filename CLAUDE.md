@@ -1671,6 +1671,21 @@ touched, not swept all at once.
   Decided 2026-12-01, in ease-my-life: the same holds for an ellipsis, which
   on-screen copy writes as the single "…" character, never three typed dots
   ("One Last Thing…").
+  Decided 2026-12-05, in pomme-deterre-eats, whose places' names and pages
+  still showed straight apostrophes:
+  - **Every project, wherever its font has them**: before a switch, the
+    project's font files are checked for ’ ‘ “ ” and … (a font without them
+    would draw each one in a fallback face, which reads worse than a
+    straight mark). A font that lacks them keeps the straight marks, and the
+    project's CLAUDE.md says why.
+  - **All of a site's copy, not just its components**: text from data the
+    page shows (a listing's name, a detail file's text), its titles,
+    descriptions, and social preview tags, its structured data, and its alt
+    text and accessible names follow it too, since a visitor reads or hears
+    all of them. A value that isn't copy (a slug, an address in a link, a
+    key) stays as it is.
+  - **Existing projects** are switched over whole the next time they're
+    worked on, so no page mixes the two.
 - **On-screen help names a button in curly quotes** (decided 2026-12-01, in
   ease-my-life): where help, tour, or message copy names a button by its
   words inside a sentence, those words sit in curly quotes as the button
