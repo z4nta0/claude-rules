@@ -6505,8 +6505,11 @@ what each member is.
   in source, and an edit could turn it into an ordinary space unnoticed
   (ease-my-life's Stats summaries, `5&nbsp;triggered`). Decided 2026-12-06,
   in ease-my-life: a no-break space inside a JS string, where an entity
-  can't be used, is written as the escape `' '` for the same reason
-  (ease-my-life's `tabs/today/regeneration-loader.tsx` reel fallback).
+  can't be used, is written as the escape `'\u00a0'` for the same reason
+  (ease-my-life's `tabs/today/regeneration-loader.tsx` reel fallback), and
+  so is every other invisible or lookalike character in a JS string, such
+  as a non-breaking hyphen (`'\u2011'`), which can't be told apart from
+  its ordinary twin in source.
 - No space after `<`/`</` or before `>`/`/>` on any element, including a
   one-line element with exactly one attribute: `<span>`, `</span>`,
   `<span className='brand-name'>`, `<img src='x' />` all stay tight. (An
