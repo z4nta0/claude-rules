@@ -1019,7 +1019,10 @@ never lost along the way.
   ease-my-life): the same holds beyond a form's send. When a control closes
   its own disclosure, footer, or inline editor (a "Cancel", a delete
   confirm, a row closing), focus moves to the control that opened it, or to
-  what took its place, never falling to the page.
+  what took its place, never falling to the page. The same goes for a
+  focused control that disables or removes itself after its own action (a
+  stepper at its limit, a button whose job is done): focus moves to the
+  nearest control still usable.
 - **Verified** by the accessibility suite in all three engines: the region is
   in the page and empty on load and holds the message once the form is sent,
   and where something disappears, focus lands on its replacement.
