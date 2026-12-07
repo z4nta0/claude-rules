@@ -1635,6 +1635,12 @@ touched, not swept all at once.
   class, or attribute value the text names as code and an ID or field name
   set off in commas; any other code name a comment mentions (a function, a
   constant, a keyframe, an attribute name, a CSS keyword) may stay bare.
+  Decided 2026-12-06, in ease-my-life: a row, rail, strip, or filter named
+  after its on-screen label is a name, like a section's, so it's capitalized
+  and takes no quotes (the Show row, the Group rail, the Type filter), while
+  the label itself, and a button, pill, tab, or option named by its words,
+  keeps them (the "Show" label, the "All" tab). See ease-my-life's
+  `tabs/data/tab-data.tsx`.
 - **"ID" and "UID" are capitalized in prose** (decided 2026-10-24): an
   identifier is written "ID" ("group ID", "document IDs") and a user
   identifier "UID", the way standard English and Firebase's own docs write
