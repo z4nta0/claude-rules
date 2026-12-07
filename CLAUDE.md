@@ -570,7 +570,11 @@ pitch changes.
     as 600 KB, so 300 KB keeps a safe margin.
   - Built from the site's own logo, fonts, and colors, so the card looks like
     the site, with text no smaller than about 40px so it reads at thumbnail
-    size.
+    size. Decided 2026-12-07, in ease-my-life: a decorative picture of the
+    app outside the center square (a cropped checklist panel) may keep its
+    small text, since the headline carries the message and the picture still
+    reads as the app when shrunk, while larger text would crowd the card at
+    full size.
   - Everything that matters (the logo and the main line of text) fits inside
     the center 630x630 square, since some apps crop the card to a square.
   - Rendered by a script through Playwright rather than drawn by hand, so it
@@ -581,10 +585,11 @@ pitch changes.
     `<style>` imports the site's font and global stylesheets, and every
     value with a scale step within 10% reads that step, as in the site's own
     CSS. The exception is what the scale can't match: the card's fixed
-    1200x630 pixel size, and any size, line height, weight, or letter
-    spacing with no step within 10% (reese-roofing's 40px lines), which
-    stay literal. Rems resolve to the site's base, since the global
-    stylesheet sets it.
+    1200x630 pixel size and positions worked out from it or its center
+    square (decided 2026-12-07, ease-my-life's panel at 945px, just past the
+    square), and any size, line height, weight, or letter spacing with no
+    step within 10% (reese-roofing's 40px lines), which stay literal. Rems
+    resolve to the site's base, since the global stylesheet sets it.
   - Apps cache a preview for days or weeks, so a changed image gets a new
     filename (`og-image-2.png`) and every tag pointing at it is updated.
 - **A site that isn't a real business** says so in its preview too, per "##
@@ -838,9 +843,12 @@ in the way.
   click does nothing to (the current tab, the chosen theme row, an already
   chosen range pill, a tip standing in for a disabled control) takes no
   hover look, so a hover never promises an action that isn't there. Its
-  press and focus feedback stay. The feedback probe leaves those still
-  states out of its hover check. See ease-my-life's
-  `tests/interaction/feedback.spec.ts` `stiConFun`.
+  press and focus feedback stay, except on a tip standing in for a disabled
+  control, which stays still on press too (decided 2026-12-07, in
+  ease-my-life), since pressing an action that can't run shouldn't look
+  like it did something. The feedback probe leaves those still states out
+  of its hover check, and a stand-in out of its press check. See
+  ease-my-life's `tests/interaction/feedback.spec.ts` `stiConFun`.
 - **The flair**: one small, purposeful touch per element at most, such as an
   arrow that slides on hover, a gentle overshoot on something opening, or a
   check that pops in once. It never repeats on its own, loops, bounces
@@ -1007,6 +1015,11 @@ never lost along the way.
   announced rather than as a control, and a ring around a whole panel would
   only confuse. See tech-geek-cards' `pages/contact/contact.module.css`
   `.thaYouDiv`.
+- **A closing disclosure hands focus on** (decided 2026-12-07, in
+  ease-my-life): the same holds beyond a form's send. When a control closes
+  its own disclosure, footer, or inline editor (a "Cancel", a delete
+  confirm, a row closing), focus moves to the control that opened it, or to
+  what took its place, never falling to the page.
 - **Verified** by the accessibility suite in all three engines: the region is
   in the page and empty on load and holds the message once the form is sent,
   and where something disappears, focus lands on its replacement.
