@@ -1611,6 +1611,13 @@ touched, not swept all at once.
   message) follows the same conventions, numbers of 1,000 or more printed
   through `toLocaleString( 'en-US' )` (tonys-toppers' `design/og-image/
   render.mts`, `63,017 bytes`).
+- **On-screen numbers take separators too** (decided 2026-12-06, in
+  ease-my-life): a count or quantity a page shows or announces prints with
+  thousands separators once it can reach 1,000, through `toLocaleString(
+  'en-US' )` ("including 1,234 history entries"), the on-screen side of the
+  two bullets above. A number that names something rather than measuring
+  it (a year, a version, an ID) stays as it is, as in comments. See
+  ease-my-life's `tabs/settings/tab-settings.tsx` export message.
 - **Quoted on-screen text takes quotation marks** (decided 2026-10-29):
   where a comment or doc repeats text a page shows or a screen reader
   announces (a label, a button's words, an accessible name), that text sits
