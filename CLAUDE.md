@@ -6503,7 +6503,10 @@ what each member is.
   would break the markup or fail lint. Decided 2026-12-01, in ease-my-life:
   a no-break space stays `&nbsp;`, since the plain character can't be seen
   in source, and an edit could turn it into an ordinary space unnoticed
-  (ease-my-life's Stats summaries, `5&nbsp;triggered`).
+  (ease-my-life's Stats summaries, `5&nbsp;triggered`). Decided 2026-12-06,
+  in ease-my-life: a no-break space inside a JS string, where an entity
+  can't be used, is written as the escape `' '` for the same reason
+  (ease-my-life's `tabs/today/regeneration-loader.tsx` reel fallback).
 - No space after `<`/`</` or before `>`/`/>` on any element, including a
   one-line element with exactly one attribute: `<span>`, `</span>`,
   `<span className='brand-name'>`, `<img src='x' />` all stay tight. (An
