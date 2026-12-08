@@ -1025,7 +1025,10 @@ never lost along the way.
   nearest control still usable.
 - **Verified** by the accessibility suite in all three engines: the region is
   in the page and empty on load and holds the message once the form is sent,
-  and where something disappears, focus lands on its replacement.
+  and where something disappears, focus lands on its replacement. Decided
+  2026-12-08, in ease-my-life: every result an app announces is tested the
+  same way, a button's result (a reset, an export, an import) as much as a
+  sent form's, with a focus check wherever its control goes away.
 - **Existing projects** with forms are brought in line the next time they're
   worked on.
 
@@ -2096,7 +2099,11 @@ can move code between files rather than just within one.
     comment and the declaration's comment never share a column. A
     component's props type is the common case: it's named from the
     component's own segments under the acronym-reference rule (`ButBasCom`'s
-    props are `BbcProTyp`), as in `ui/button.tsx`.
+    props are `BbcProTyp`), as in `ui/button.tsx`. Decided 2026-12-08, in
+    ease-my-life: two or more types that one declaration uses form one tight
+    group, aligned like any run, placed where a single type would sit (1
+    blank line above the declaration, its region, or its block). See
+    ease-my-life's `tabs/settings/previews.tsx` `ParIteTyp` and `CpcProTyp`.
   - **Used by members of a tightly grouped run** (consecutive declarations
     with no blank lines between them): the types for every member that
     needs one form their own tight group directly above the run, with 3
