@@ -1,7 +1,7 @@
 # User-Level CLAUDE.md
 
 Rules that apply to every project: development servers, language, linting,
-browser testing, security testing, required pages, multi-page scroll position, section links, skip links and modal layers, new tab links, SEO, social previews, images, card grids, grid layout, spacing tiers, interaction feedback, forms, pop-ups, dropdown arrows, the README's Ko-fi section, licenses, full project audits, change audits, version bumps and pushes, commit messages, copy, and code formatting, naming, and comments. A project's own CLAUDE.md
+browser testing, security testing, required pages, multi-page scroll position, section links, skip links and modal layers, new tab links, SEO, social previews, images, page speed, card grids, grid layout, spacing tiers, interaction feedback, forms, pop-ups, dropdown arrows, the README's Ko-fi section, licenses, full project audits, change audits, version bumps and pushes, commit messages, copy, and code formatting, naming, and comments. A project's own CLAUDE.md
 describes that project and adds anything specific to it (scoped naming
 overrides, its own values).
 
@@ -655,6 +655,87 @@ allows it.
 - **Reported**: the commit gives the size before and after, and the rendering
   baselines are refreshed only for the encoding change, checked in all three
   engines.
+
+## Page Speed
+Decided 2026-12-09, in pomme-deterre-eats, whose place pages scored low on
+PageSpeed Insights' phone test. Every project gets the fixes below, and a
+PageSpeed check covers every finding, not only the ones that cost points.
+- **The check**: the user runs PageSpeed Insights on one page at a time,
+  usually its mobile report, and shares it with every warning expanded. Each
+  finding is fixed, or explained in the reply as not worth fixing, scores
+  over 90 included. A fix that helps every page goes in once, on its own
+  branch, and the project's CLAUDE.md records what was found and fixed.
+- **Hosts add nothing to the pages**: Netlify's "Powered by Netlify" badge
+  (Project configuration, General) and Cloudflare's real-user measurements
+  (the domain's Speed, Real user monitoring, "Disable completely") each
+  inject a script. A strict security policy blocks them, but PageSpeed then
+  reports console errors and a short-lived cache, and a project whose
+  privacy copy says nothing tracks visitors would be wrong. The user turns
+  both off, and the check fetches a live page with a browser's user agent,
+  since Cloudflare adds its beacon only for browsers, to confirm neither is
+  there.
+- **Hashed assets are cached for a year**: the hosting headers file gives
+  `/assets/*` `Cache-Control: public, max-age=31536000, immutable`, since
+  every name there changes with its contents. Without it, WebKit fetched a
+  preloaded font a second time rather than reuse the preload (measured in
+  all three engines). See pomme-deterre-eats' `public/_headers`.
+- **Fonts are preloaded from the page**: a font named only inside the
+  stylesheet starts loading a step later, once the stylesheet arrives. A
+  build-only plugin adds a `<link rel='preload' as='font' type='font/woff2'
+  crossorigin>` for each built font file through `transformIndexHtml`'s
+  tags. See pomme-deterre-eats' `vite.config.ts` `fonPreFun`.
+- **A full-width photo has a phone-sized copy**: beside its full copy and a
+  1,280px one, it gets an 800px copy in its `srcSet`, since PageSpeed's test
+  phone shows it about 721px wide, which the image script makes from the
+  same crop. This adds to "## Images", whose 3x ceiling still sets the
+  largest copy.
+- **Machine-read addresses never get the app's page**: a single-page app's
+  catch-all answers every unknown path with `index.html`, which tools that
+  fetch `/llms.txt` or `/.well-known/ard.json` read as a broken file. Every
+  project ships an `llms.txt` (a Markdown summary: an `# ` title, a `> `
+  summary line, and lists of links to its pages), built from the project's
+  own data where it lists records, so it can't fall behind, and checked by
+  the SEO suite against the indexed pages; `/.well-known/ard.json` answers
+  404 through a `_redirects` rule above the catch-all. A demo site's
+  llms.txt says it's a demo, per "## SEO". See pomme-deterre-eats'
+  `llmTexFun`.
+- **Source maps ship when the code is public**: a project whose repository
+  is public sets `build.sourcemap : true`, which PageSpeed asks for and
+  which makes a live error readable. A private repository's project leaves
+  them off, and its report notes the finding as kept.
+- **Render-blocking CSS is accepted**: inlining the stylesheet, PageSpeed's
+  usual fix, needs `'unsafe-inline'` or a hash in the security policy, so a
+  project keeps its stylesheet as a file and the finding is explained.
+- **A multi-page React site splits its script by page**: every route but
+  the home page loads its page as a file of its own, and a large data
+  catalog only one page reads (a place's menu) loads per record, while the
+  pieces every page needs stay in the app. Decided with it:
+  - **The first page renders whole**: the entry script awaits the current
+    route's code (and its record) before `createRoot().render()`, and the
+    pages are read with React's `use()` on promises marked with their
+    outcome (`status`, `value`), so a page already loaded renders without
+    suspending. React Router changes pages in a transition, so the page
+    before stays up while the next one's code loads. See pomme-deterre-eats'
+    `app.tsx` `pagLodFun` and `preRouFun`, and `utils/promise.ts`.
+  - **A missing file reloads once**: a load that fails, most often after a
+    deploy removed the visitor's older files, reloads the page, at most once
+    in ten seconds through a session storage record, and never where
+    storage is blocked, so it can't loop. See pomme-deterre-eats'
+    `utils/reload.ts`.
+  - **A page with its own raw HTML preloads its scripts**: where the build
+    writes a raw page per route (a place's link preview page), it adds
+    `<link rel='modulepreload'>` for that page's split-out scripts from the
+    build's bundle. See pomme-deterre-eats' `modTagFun`.
+  - **Tests wait for the new page**: the address changes before the next
+    page appears, so a check reads the new page through an auto-retrying
+    assertion, never right after `waitForURL`. A page opened with `goto`
+    can render after the browser's load event, once its code arrives, so
+    the shared state helper waits for the `<main>` to hold the page before
+    anything else (in pomme-deterre-eats, a lazy image's `decode()` hung
+    in every engine without it). See pomme-deterre-eats'
+    `tests/support/states.ts`.
+- **Existing projects** get these the next time they're worked on, with
+  their own PageSpeed reports.
 
 ## Card Grids
 Decided 2026-10-12, after the user's sites had each been fixed by hand. A
@@ -1351,7 +1432,8 @@ part of a pre- or post-commit check.
   7. Spacing and alignment: blank-line tiers, column alignment, and ordering.
   8. Copy rules.
   9. Project requirements: the 404 page, the skip link, new tab links,
-     SEO, social previews, images, card grids, interaction feedback, forms,
+     SEO, social previews, images, page speed, card grids, interaction
+     feedback, forms,
      pop-ups, dropdown arrows, the README's Ko-fi section, the license, and
      the security suite, checked partly through the test suites.
 - **A cited example isn't proof** (decided 2026-10-24): a file a rule
