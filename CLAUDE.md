@@ -695,8 +695,11 @@ PageSpeed check covers every finding, not only the ones that cost points.
   project ships an `llms.txt` (a Markdown summary: an `# ` title, a `> `
   summary line, and lists of links to its pages), built from the project's
   own data where it lists records, so it can't fall behind, and checked by
-  the SEO suite against the indexed pages; `/.well-known/ard.json` answers
-  404 through a `_redirects` rule above the catch-all. A demo site's
+  the SEO suite against the indexed pages; every address in
+  `/.well-known/` answers 404 through one `_redirects` rule above the
+  catch-all (`/.well-known/* /index.html 404`), since PageSpeed's agent
+  audit also tries the older `ai-catalog.json` there, and a real file
+  placed in the folder is still served first. A demo site's
   llms.txt says it's a demo, per "## SEO". See pomme-deterre-eats'
   `llmTexFun`.
 - **Source maps ship when the code is public**: a project whose repository
