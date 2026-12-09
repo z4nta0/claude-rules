@@ -689,6 +689,15 @@ PageSpeed check covers every finding, not only the ones that cost points.
   phone shows it about 721px wide, which the image script makes from the
   same crop. This adds to "## Images", whose 3x ceiling still sets the
   largest copy.
+- **An embedded frame loads near view** (a Google map, a video): its
+  scripts can outweigh the whole page, and a browser's own lazy loading
+  starts a frame well below the screen on a slow connection, so it gets its
+  `src` only once the page has loaded and an `IntersectionObserver` finds it
+  within half a screen of view. Until its document has loaded (its `load`
+  event after the `src` is set), it takes `tabIndex={ -1 }`, since Tab
+  landing in a frame whose content is still arriving was held there for a
+  press in Chromium. See pomme-deterre-eats'
+  `pages/place-detail/place-detail.tsx` Map Load Effect.
 - **Machine-read addresses never get the app's page**: a single-page app's
   catch-all answers every unknown path with `index.html`, which tools that
   fetch `/llms.txt` or `/.well-known/ard.json` read as a broken file. Every
