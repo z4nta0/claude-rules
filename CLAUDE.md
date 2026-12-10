@@ -665,6 +665,11 @@ PageSpeed check covers every finding, not only the ones that cost points.
   finding is fixed, or explained in the reply as not worth fixing, scores
   over 90 included. A fix that helps every page goes in once, on its own
   branch, and the project's CLAUDE.md records what was found and fixed.
+- **Lighthouse reproduces a finding locally** (decided 2026-12-10):
+  PageSpeed runs Lighthouse, so a finding is measured before and after its
+  fix by running the `lighthouse` package, installed in a scratch folder,
+  never the project, against the build, served with its `_redirects` rules
+  and compression.
 - **Hosts add nothing to the pages**: Netlify's "Powered by Netlify" badge
   (Project configuration, General) and Cloudflare's real-user measurements
   (the domain's Speed, Real user monitoring, "Disable completely") each
@@ -688,7 +693,25 @@ PageSpeed check covers every finding, not only the ones that cost points.
   1,280px one, it gets an 800px copy in its `srcSet`, since PageSpeed's test
   phone shows it about 721px wide, which the image script makes from the
   same crop. This adds to "## Images", whose 3x ceiling still sets the
-  largest copy.
+  largest copy. Decided 2026-12-10, after PageSpeed's last reports there:
+  - **A hero taller than it's wide on a phone gets a portrait copy**, cut
+    from the photo where the hero's `object-position` holds it, since a
+    landscape copy shows only a narrow slice of itself there, blown up until
+    it blurs, and PageSpeed counts the hidden rest as waste. A React page
+    picks it through `matchMedia` and `useSyncExternalStore`, not a
+    `<picture>`: React sets the image's sources before placing it inside, so
+    WebKit fetches both copies. See pomme-deterre-eats'
+    `pages/home/home.tsx`.
+  - **A raster logo gets copies by width too**, with `srcSet` and `sizes` for
+    each badge it fills, since the 3x copy alone is several times what a
+    phone needs.
+  - **Compression is judged by size**: PageSpeed flags a WebP more than
+    4 KB over a sixth of a byte per pixel, so a phone copy may take a lower
+    quality than its larger ones, once it shows no difference at a phone's
+    size.
+  - **The largest paint's photo is preloaded from the raw page**, offering
+    the same copies, sizes, and widths as the page does, and only on the
+    page that shows it.
 - **An embedded frame loads near view** (a Google map, a video): its
   scripts can outweigh the whole page, and a browser's own lazy loading
   starts a frame well below the screen on a slow connection, so it gets its
@@ -734,10 +757,16 @@ PageSpeed check covers every finding, not only the ones that cost points.
     in ten seconds through a session storage record, and never where
     storage is blocked, so it can't loop. See pomme-deterre-eats'
     `utils/reload.ts`.
-  - **A page with its own raw HTML preloads its scripts**: where the build
-    writes a raw page per route (a place's link preview page), it adds
-    `<link rel='modulepreload'>` for that page's split-out scripts from the
-    build's bundle. See pomme-deterre-eats' `modTagFun`.
+  - **Every split-out page has its own raw HTML, which preloads its files**
+    (extended 2026-12-10 from the pages that already had one): the build
+    writes a raw page per route, with `<link rel='modulepreload'>` for that
+    page's split-out scripts and `<link rel='preload' as='style'>` for its
+    stylesheets, both `crossorigin`, taken from the build's bundle, and a
+    rewrite rule ahead of the catch-all. Without it they're found only once
+    the app's script has run, about 170 to 240ms later in Lighthouse's phone
+    test. A test opens each raw page and checks it names every script and
+    stylesheet the page requests, each fetched once. See pomme-deterre-eats'
+    `modTagFun` and `tests/seo/preloads.spec.ts`.
   - **Tests wait for the new page**: the address changes before the next
     page appears, so a check reads the new page through an auto-retrying
     assertion, never right after `waitForURL`. A page opened with `goto`
