@@ -688,7 +688,15 @@ PageSpeed check covers every finding, not only the ones that cost points.
   stylesheet starts loading a step later, once the stylesheet arrives. A
   build-only plugin adds a `<link rel='preload' as='font' type='font/woff2'
   crossorigin>` for each built font file through `transformIndexHtml`'s
-  tags. See pomme-deterre-eats' `vite.config.ts` `fonPreFun`.
+  tags. See pomme-deterre-eats' `vite.config.ts` `fonPreFun`. Decided
+  2026-12-10, in ease-my-life: only the fonts the first paint needs are
+  preloaded, chosen by measuring with Lighthouse, since every preload
+  competes with them for the connection. There, preloading the splash's
+  mono font and the wordmark's two faces (which phones don't show) beside
+  Geist took the largest paint from 1.1s to 3.7s in PageSpeed's phone run
+  and its Performance score to 87, so the plugin preloads only the fonts a
+  list names, and the project's CLAUDE.md records which and why. See
+  ease-my-life's `vite.config.ts` `PRE_FON_ARR`.
 - **A full-width photo has a phone-sized copy**: beside its full copy and a
   1,280px one, it gets an 800px copy in its `srcSet`, since PageSpeed's test
   phone shows it about 721px wide, which the image script makes from the
