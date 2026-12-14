@@ -71,6 +71,11 @@ rule check runs before anything else (see "### Pre-commit rule check").
   compiler readiness rules the Linting rule leaves off, rather than
   describing what each rule flags. Each project's config is brought in line
   the next time it's worked on. See hair-designs' `eslint.config.ts`.
+  Measured 2026-12-14, in ease-my-life: a project whose `package.json`
+  overrides `brace-expansion` (for an audit advisory) breaks brace globs,
+  ESLint failing with `expand is not a function`, so there the one-glob
+  ignores and their comments stay true and are kept, and the project's
+  CLAUDE.md records why.
 - **Versions follow the ecosystem, not the latest release**: ESLint and
   TypeScript are upgraded only once every lint package's peer range
   supports the new version. As of 2026-10-07 that holds ESLint at 9
@@ -3321,7 +3326,11 @@ lines apart, however related, is gone.
     cleanly (verified with both Babel and Vite's own Oxc transformer). A
     note that explains two attributes at once (an image's intrinsic `width`
     and `height`) is copied onto each of them (decided 2026-10-10), the
-    same as a note covering two object properties.
+    same as a note covering two object properties. Decided 2026-12-14, in
+    ease-my-life: on a component's prop, the comment's `What:` expands the
+    prop's name, like any named thing (`onRowCliFun` reads `On Row Click
+    Function`, never "On Click Handler"), so a label never disagrees with
+    its name; what the prop does goes in the Why and How.
     - **Exception, the element's only attribute** (decided 2026-10-04):
       a one-attribute element stays on one line even when that attribute
       qualifies for a comment (e.g. `<UnmWatCom onUnmWatFun={ () => { if
@@ -7458,6 +7467,11 @@ gradually alongside the whitespace rules above (started with `src/app.tsx`).
     tag, and ends in `Tag`, since it names an element rather than holding
     text. Its `What:` expansion reads `Tag`. See tech-geek-cards'
     `cards/christmas/christmas-card.tsx`.
+  - **A callback ref takes `Ref`** (decided 2026-12-14, in ease-my-life): a
+    function passed to an element's `ref` (`( namInpEle ) => { ... }`) ends
+    in `Ref`, not `Fun`, since React treats it as the element's ref, the
+    same as an object from `useRef`. See ease-my-life's
+    `tabs/pickers/item-card.tsx` `namInpRef`.
   - **A Buffer takes `Obj`** (decided 2026-11-03, in the-bernie-bears): a
     Node `Buffer` is an object, so its type segment is `Obj`, leaving `Buf`
     free as a descriptor (`pngBufObj`, `jpeBufObj`, `icoHeaObj`), never a
