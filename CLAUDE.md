@@ -8342,8 +8342,11 @@ gradually alongside the whitespace rules above (started with `src/app.tsx`).
     became `CocProTyp`. Decided 2026-11-20, in ease-my-life: once the
     second word's letters are used up, the middle letter steps through the
     first word's later letters (`DowSelCom`'s props became `DwcProTyp`,
-    since `Dsc`, `Dec`, and `Dlc` were taken). Any other clash follows the
-    usual Naming-conflict resolution.
+    since `Dsc`, `Dec`, and `Dlc` were taken). Decided 2026-12-14, in
+    ease-my-life: those later letters start at the first word's 3rd letter,
+    so `DowSelCom` gave `Dwc` though `Doc` was free, and `PicCarCom`'s
+    props are `PkcProTyp`, since Picker's 3rd letter gives the taken `Pcc`.
+    Any other clash follows the usual Naming-conflict resolution.
   - **Documented like a variable**: a type gets the same one-line
     What/Why/How comment a variable does, expanding its name (`What:
     Escape Entry Type.`); a multi-line object type gets that comment on its
