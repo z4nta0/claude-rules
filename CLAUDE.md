@@ -4407,7 +4407,11 @@ still passes.
   declaration's. A query passed to JS as a string (`window.matchMedia(
   '(prefers-reduced-motion: reduce)' )`) is a string value, not CSS, and
   stays as written. CSS modules' `global( name )` wrapper follows the same
-  spacing as any other CSS function.
+  spacing as any other CSS function. Decided 2026-12-21, in ease-my-life: a
+  CSS value written as a JS string (a `style` value, a color in a lookup
+  row) is CSS, so its functions take the inner spaces too (`style={{ color
+  : 'var( --acc-mai-col )' }}`), while a selector or query string stays as
+  written.
 - **Parentheses in functional pseudo-classes** (decided 2026-10-02) get
   the same inner spaces: `:not( .basRowDiv--group )`, `:has( input:focus-visible )`,
   `:is( a, b )`, `:nth-child( 2 )`, nested ones included
@@ -4449,7 +4453,10 @@ still passes.
   lines of padding, aligned colons, and 1 blank line between steps.
   Decided 2026-11-03: two keyframes one element plays sit 1 blank line
   apart, as sibling rules do (hair-designs' tooltip fade in and fade out
-  in `contact.module.css`).
+  in `contact.module.css`). Decided 2026-12-21, in ease-my-life: a keyframe
+  sits 1 blank line below the last variant of its element (most often a
+  reduced-motion `@media` block), since it's a rule of its own rather than
+  a variant.
   A module exports its keyframe names on `cssModObj` alongside its class
   keys, so a keyframe whose name equals a class's camelCase key (e.g.
   keyframes `holidayRowEnter` beside the class `.holiday-row--enter`)
@@ -5983,6 +5990,10 @@ parses. See ease-my-life's `firestore.rules`.
     space in its place (`}  //` instead of `}, //`) so its comment still
     lands in that same column. See `tab-data.tsx`'s own `SEC_SOR_ARR` and
     `conditionals-manager.tsx`'s own `CIS_OPT_ARR` for further examples.
+    Decided 2026-12-21, in ease-my-life: stacked one-line array rows
+    (tuples) are padded the same way, their closing `]` at a shared column,
+    so they read as a table too. See ease-my-life's
+    `tests/support/scenario.ts` `SIM_ITE_ARR`.
     - **An entry of a different shape moves to the start or end of the
       stack**, whichever reads more naturally, when the array's order
       doesn't matter: a ternary choosing between two objects, a bare
@@ -6373,7 +6384,11 @@ stays on that branch's one line even when its values are non-trivial,
 an exemption from the "2+ properties with a non-trivial value go
 multi-line" rule under "### Arrays and objects" (decided 2026-09-27), so
 the ternary still reads as one unit; e.g. `store.ts`'s own `togDonFun`
-live-row toggle. See
+live-row toggle. Decided 2026-12-21, in ease-my-life: where that one line
+would run very long (past about 200 characters), the branch's object may
+go multi-line with the usual padding, the arrow's body left a bare
+ternary closing `} : <other branch> );` (ease-my-life's `updIteArr` in
+`core/pickers.ts`). See
 `ui/conditional-controls.tsx`'s own `sooSubStr`/`latSubStr` for the reference
 example:
 ```
@@ -7186,6 +7201,13 @@ reference example:
       (`expect( await ... ).toBe( ... )`) sit as two tight groups, 1 blank
       line apart and each aligned on its own, since they check in different
       ways. See come-hang's `tests/interaction/navigation.spec.ts`.
+    - **Setup and the step under test are two phases** (decided 2026-12-21,
+      in ease-my-life): a one-line call that sets up the state a test then
+      acts on (a helper opening a tab or a section, `await opeTabFun( ...
+      )`) sits 3 blank lines above the first step that acts on it, rather
+      than 1 as a related call, since setup and the behavior under test
+      are separate parts of the test. See ease-my-life's
+      `tests/accessibility/announce.spec.ts`.
   - **Animation timeline steps** (decided 2026-10-16): consecutive steps
     added with the same method (`set`, `from`, `to`, `fromTo`, ...) form one
     tight run, with 1 blank line wherever the method changes or another
