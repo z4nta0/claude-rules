@@ -181,6 +181,26 @@ default error.
   and for a single-page app the host serves `index.html` for any path it
   doesn't have (Netlify's `_redirects` rule `/* /index.html 200`), so the
   app's router gets the chance to.
+- **Its own raw page where `index.html` holds the canonical** (decided
+  2026-12-26, in seal-and-shield, whose 404 page PageSpeed marked down for
+  naming the home page as its canonical): on a site whose only indexed page
+  is the home page, unknown paths are served a `404.html` instead.
+  - **The build writes it**: a build-only plugin copies the finished
+    `index.html` without the home page's canonical and without any preload
+    only the home page uses (its hero image), adding preloads for the fonts
+    the 404 page needs first where measuring shows they help, per "Fonts are
+    preloaded from the page" under "## Page Speed". It fails the build when a
+    tag it removes isn't found, and the dev server drops the canonical the
+    same way.
+  - **The host serves it**: the catch-all becomes `/* /404.html 200`, and the
+    `/.well-known/*` rule above it `/404.html 404`. The home page is still
+    served from `index.html`, as a real file.
+  - **A site with several indexed routes** keeps `/* /index.html 200`, since
+    its raw page carries no canonical to begin with (see "## SEO").
+  - **Verified** by the SEO suite (the 404 page has no canonical) and against
+    the production build (its raw page has none either). See
+    seal-and-shield's `vite.config.ts` `notPagFun`.
+  - **Existing projects** get it the next time they're worked on.
 - **Exception, an app that answers at one address** (decided 2026-10-25): an
   installed app rather than a website, with screens instead of pages to land
   on (ease-my-life, come-hang), has no 404 page. The host still serves
@@ -479,10 +499,11 @@ or business details change.
         indexed page** (decided 2026-10-18, as in reese-roofing, whose only
         other route is its 404 page): its canonical stays in `index.html`,
         where crawlers that never run scripts can read it, rather than moving
-        into the home page's code. The 404 page then carries the home page's
-        canonical beside its `noindex`, which is accepted, since the `noindex`
-        keeps it out of search either way, and the project's CLAUDE.md records
-        the decision.
+        into the home page's code. The 404 page carries no canonical (decided
+        2026-12-26, replacing an earlier allowance for it to carry the home
+        page's beside its `noindex`, which PageSpeed reports as an error): it's
+        served a raw page of its own without one, per "## Required Pages:
+        404".
     - **Checked** by the SEO suite: the raw page, fetched without a browser,
       carries the home page's full title and description, and every route has
       exactly one description and its own title. See the-bernie-bears'
@@ -742,10 +763,10 @@ PageSpeed check covers every finding, not only the ones that cost points.
   own data where it lists records, so it can't fall behind, and checked by
   the SEO suite against the indexed pages; every address in
   `/.well-known/` answers 404 through one `_redirects` rule above the
-  catch-all (`/.well-known/* /index.html 404`), since PageSpeed's agent
-  audit also tries the older `ai-catalog.json` there, and a real file
-  placed in the folder is still served first. A demo site's
-  llms.txt says it's a demo, per "## SEO". See pomme-deterre-eats'
+  catch-all (`/.well-known/* /index.html 404`, or `/404.html` where the
+  site has that raw page), since PageSpeed's agent audit also tries the
+  older `ai-catalog.json` there, and a real file placed in the folder is
+  still served first. A demo site's llms.txt says it's a demo, per "## SEO". See pomme-deterre-eats'
   `llmTexFun`.
 - **Source maps ship when the code is public**: a project whose repository
   is public sets `build.sourcemap : true`, which PageSpeed asks for and
