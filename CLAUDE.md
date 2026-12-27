@@ -4645,7 +4645,14 @@ still passes.
   child's own descendants following it before its next sibling.
 - **Variants of one element's rule** (`:hover`, `[data-open]`,
   `::before`, a `@media` override, ...) come directly after that element's
-  own base rule and before its children's rules.
+  own base rule and before its children's rules. Decided 2026-12-26, in
+  ease-my-life, so every element's variants read the same way in every
+  file: the state, attribute, and pseudo-element variants come first,
+  ordered by priority, so where two can apply at once the one that should
+  win sits later (a hover before a press, a disabled state after every
+  interactive one); then the `@media` and `@container` variants that change
+  the layout or the look; then the reduced-motion `@media` block last,
+  since it turns off motion any variant above it adds.
 - **Sectioning in CSS**: an element that contains child elements gets a
   `/* #region <Name> */` / `/* #endregion <Name> */` pair (the CSS form
   VS Code folds), named after the element's own class and wrapping its
@@ -6886,7 +6893,10 @@ its own internal spacing untouched, e.g. an arrow function body's usual
 2-blank padding. The tier a prop lands in is judged by role on a custom
 component, so `name` is tier 5 only on a native element (where it's the
 real HTML `name` attribute); a custom component's own name-like prop, like
-`IcoSvgCom`'s own `icoNamStr`, is core data in tier 6. See
+`IcoSvgCom`'s own `icoNamStr`, is core data in tier 6, and so is a prop
+that only forwards a hook to its element (decided 2026-12-26, ease-my-life's
+`weiHooStr` in `ui/conditional-controls.tsx`), since the prop isn't the
+`data-*` attribute itself. See
 `tabs/today/group-header.tsx`'s own GroHeaCom name `<input>` for the
 reference example:
 
@@ -7228,7 +7238,11 @@ reference example:
       )`) sits 3 blank lines above the first step that acts on it, rather
       than 1 as a related call, since setup and the behavior under test
       are separate parts of the test. See ease-my-life's
-      `tests/accessibility/announce.spec.ts`.
+      `tests/accessibility/announce.spec.ts`. Decided 2026-12-26: this
+      holds in a test body's opening setup only; inside a helper function,
+      which is all setup with no step under test, a tab switch and the step
+      after it are ordinary related calls, 1 blank line apart
+      (ease-my-life's `addHolFun` in `tests/interaction/storage.spec.ts`).
   - **Animation timeline steps** (decided 2026-10-16): consecutive steps
     added with the same method (`set`, `from`, `to`, `fromTo`, ...) form one
     tight run, with 1 blank line wherever the method changes or another
