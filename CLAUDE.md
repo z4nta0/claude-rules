@@ -4732,7 +4732,12 @@ still passes.
   one's `#region`), however simple their children, so every region reads as
   its own block (seal-and-shield's footer brand and links regions). Stacked
   `#endregion` markers keep their 1 blank line, and a region beside a plain
-  rule keeps the counts above.
+  rule keeps the counts above. Decided 2026-12-27, in ease-my-life: the
+  counts look only at what this sheet styles, the same way a region does, so
+  a child whose rules live in another module (a shared button component's
+  markup) counts as childless here. See ease-my-life's
+  `tabs/pickers/picker-form.module.css` `delConDiv`, whose confirm buttons
+  leave it 2 blank lines from the rule after it.
 - **What moves into a module.** Everything that can, even at the cost of
   temporary duplication, which the design-system pass cleans up:
   - Every rule styling the file's own elements moves (cut, never copied,
