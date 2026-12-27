@@ -6899,7 +6899,10 @@ that only forwards a hook to its element (decided 2026-12-26, ease-my-life's
 `data-*` attribute itself. A prop that becomes an inner element's `id`
 (decided 2026-12-26, ease-my-life's `selIdeStr` in
 `tabs/data/sort-select.tsx`) is identity in tier 2, though, since it is
-that element's own `id`, which tier 2 holds on a native element. See
+that element's own `id`, which tier 2 holds on a native element, and one
+that becomes its `role` or an `aria-*` attribute is descriptive in tier 7
+(also decided 2026-12-26, ease-my-life's `swiRolStr` beside `ariLabStr` in
+`ui/toggle-switch.tsx`'s callers). See
 `tabs/today/group-header.tsx`'s own GroHeaCom name `<input>` for the
 reference example:
 
