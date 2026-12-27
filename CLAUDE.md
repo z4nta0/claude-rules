@@ -3351,7 +3351,11 @@ lines apart, however related, is gone.
     ease-my-life: on a component's prop, the comment's `What:` expands the
     prop's name, like any named thing (`onRowCliFun` reads `On Row Click
     Function`, never "On Click Handler"), so a label never disagrees with
-    its name; what the prop does goes in the Why and How.
+    its name; what the prop does goes in the Why and How. Decided
+    2026-12-27, in ease-my-life: the same holds for an event handler
+    attribute on a native element, so `onClick` on a button reads `On
+    Click` and `onKeyDown` reads `On Key Down`, never a purpose label such
+    as "Skip Click Handler" or "Enter Blur Shortcut".
     - **Exception, the element's only attribute** (decided 2026-10-04):
       a one-attribute element stays on one line even when that attribute
       qualifies for a comment (e.g. `<UnmWatCom onUnmWatFun={ () => { if
