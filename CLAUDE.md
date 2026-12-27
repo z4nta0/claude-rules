@@ -6896,7 +6896,10 @@ real HTML `name` attribute); a custom component's own name-like prop, like
 `IcoSvgCom`'s own `icoNamStr`, is core data in tier 6, and so is a prop
 that only forwards a hook to its element (decided 2026-12-26, ease-my-life's
 `weiHooStr` in `ui/conditional-controls.tsx`), since the prop isn't the
-`data-*` attribute itself. See
+`data-*` attribute itself. A prop that becomes an inner element's `id`
+(decided 2026-12-26, ease-my-life's `selIdeStr` in
+`tabs/data/sort-select.tsx`) is identity in tier 2, though, since it is
+that element's own `id`, which tier 2 holds on a native element. See
 `tabs/today/group-header.tsx`'s own GroHeaCom name `<input>` for the
 reference example:
 
